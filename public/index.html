@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>티카티카 멀티 가로형</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast-msg" style="display:none; position:fixed; top:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.8); color:white; padding:12px 25px; border-radius:20px; z-index:10000; font-size:18px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);"></div>
+
+  <h1>티카티카 멀티</h1>
+  
+  <button id="rule-btn" style="background-color: #64748b; margin-bottom: 20px;">📖 게임 설명서</button>
+  <button id="mute-btn" style="background-color: #ff9f43; margin-bottom: 20px; margin-left: 5px;">🔊 소리 켜짐</button>
+
+  <div id="rule-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-height: 85vh; overflow-y: auto; text-align: left; max-width: 500px; border-radius: 20px; padding: 25px;">
+      <h2 style="text-align: center; color: #333; margin-bottom: 20px;">📖 게임 설명서</h2>
+      
+      <div class="rule-text">
+        <div style="background-color: #eff6ff; border-left: 5px solid #3b82f6; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+          <h4 style="margin: 0; color: #1e40af; font-size: 15px;">🏆 승리 조건</h4>
+          <p style="margin: 5px 0 0 0; font-size: 16px; font-weight: bold; color: #1d4ed8;">
+            3개의 줄 중에서 2개의 줄 점수가 더 높으면 승리!
+          </p>
+        </div>
+
+        <h3 style="margin-bottom: 8px; color: #333; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px;">1. 주사위 굴리기</h3>
+        <ul style="margin-top: 0; padding-left: 20px; line-height: 1.7; color: #4b5563;">
+          <li>1~6까지 숫자가 랜덤으로 나와.</li>
+          <li>한 번씩 번갈아 가며 굴리고, 게임의 제일 첫 주사위는 <strong style="color: #b45309; background-color: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 800;">무적 주사위</strong>야.</li>
+          <li>무적 주사위는 공격을 받아도 <strong style="color: #dc2626; text-decoration: underline; font-weight: 800;">절대 부서지지 않아!</strong></li>
+        </ul>
+
+        <h3 style="margin-bottom: 8px; color: #333; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px; margin-top: 20px;">2. 배치 및 알까기</h3>
+        <ul style="margin-top: 0; padding-left: 20px; line-height: 1.7; color: #4b5563;">
+          <li>한 줄에는 주사위를 최대 3개까지만 놓을 수 있어.</li>
+          <li>주사위를 놓을 때, 마주 보는 상대방 줄에 똑같은 숫자가 있다면 <strong style="color: #2563eb; font-weight: 800;">알까기가 발동해!</strong></li>
+          <li>알까기를 하면 방금 놓은 내 주사위와 상대방 주사위가 사라져. <strong style="color: #dc2626; font-weight: 800; background-color: #fee2e2; padding: 2px 6px; border-radius: 4px;">단, 무적 주사위는 사라지지 않아!</strong></li>
+          <li><strong style="color: #b45309; background-color: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: 800;">알까기에 성공하면 보너스로 새로운 무적 주사위</strong>를 굴릴 수 있어.</li>
+          <li>보너스로 나온 무적 주사위는 <strong style="color: #7c3aed; font-weight: 800; background-color: #f3e8ff; padding: 2px 6px; border-radius: 4px;">내 땅과 상대 땅 어디든 자유롭게</strong> 놓을 수 있어.</li>
+        </ul>
+
+        <h3 style="margin-bottom: 8px; color: #333; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px; margin-top: 20px;">3. 점수 계산</h3>
+        <ul style="margin-top: 0; padding-left: 20px; line-height: 1.7; color: #4b5563;">
+          <li>줄에 있는 주사위 숫자를 모두 더한 게 자신의 점수야.</li>
+          <li style="list-style-type: none; margin-left: -20px; margin-top: 10px; font-weight: bold; color: #0f766e;">🔥 보너스 점수 (같은 숫자를 모아봐!)</li>
+          <li style="list-style-type: none; margin-left: -20px; margin-top: 5px;">
+            <div style="background-color: #f0fdf4; border: 1px dashed #4ade80; padding: 10px; border-radius: 8px; font-size: 14px; line-height: 1.6;">
+              <span style="color: #166534; display: block; margin-bottom: 4px;">✔ <strong style="font-weight: 800;">같은 숫자 2개: 점수 X3 (예: 4가 2개면 8점이 아니라 12점!)</strong></span>
+              <span style="color: #166534; display: block;">✔ <strong style="font-weight: 800;">같은 숫자 3개: 점수 X5 (예: 4가 3개면 12점이 아니라 20점!)</strong></span>
+            </div>
+          </li>
+        </ul>
+
+        <h3 style="margin-bottom: 8px; color: #333; font-size: 18px; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px; margin-top: 20px;">4. 게임 종료</h3>
+        <ul style="margin-top: 0; padding-left: 20px; line-height: 1.7; color: #4b5563;">
+          <li>양쪽 진영에 주사위 18개가 모두 꽉 차면 게임 종료!</li>
+          <li><strong style="color: #ea580c; font-weight: 800; background-color: #ffedd5; padding: 2px 6px; border-radius: 4px;">만약 점수가 똑같은 '비긴 줄'</strong>이 생기면 이렇게 승리를 정해.</li>
+          <li style="list-style-type: none; margin-left: -20px; margin-top: 5px;">
+            <div style="background-color: #f0f9ff; border: 1px dashed #0ea5e9; padding: 10px; border-radius: 8px; font-size: 14px; line-height: 1.6;">
+              <span style="color: #0369a1; display: block; margin-bottom: 4px;">⭐ <strong style="font-weight: 800;">1줄만 비겼을 때: 남은 두 줄을 모두 이기거나, 서로 한 줄씩 이겼다면 '총점'이 더 높은 사람이 승리!</strong></span>
+              <span style="color: #0369a1; display: block; margin-bottom: 4px;">⭐ <strong style="font-weight: 800;">2줄이 비겼을 때: 남은 한 줄을 이긴 사람이 최종 승리!</strong></span>
+              <span style="color: #4b5563; display: block; padding-left: 17px;">⭐ 3줄 모두 비겼을 때: 완벽한 무승부!</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      
+      <button id="close-rule-btn" style="margin-top: 25px; width: 100%; padding: 12px; background-color: #ef4444; color: white; border: none; border-radius: 10px; font-size: 16px; cursor: pointer; font-weight: bold;">닫기</button>
+    </div>
+  </div>
+
+  <div id="ai-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="text-align: center;">
+      <h2>🤖 AI 연습모드</h2>
+      <p>원하는 난이도를 선택하세요.</p>
+      <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+        <button id="ai-easy-btn" style="background-color: #7bed9f; color: #2f3542;">😊 쉬움</button>
+        <button id="ai-hard-btn" style="background-color: #ff4757;">😈 어려움</button>
+      </div>
+      <button id="close-ai-btn" style="background-color: #a4b0be; margin-top: 25px; width: 100%;">취소</button>
+    </div>
+  </div>
+  
+  <div id="nickname-section" class="box">
+    <h3>닉네임을 입력하세요</h3>
+    <input type="text" id="nickname-input" placeholder="닉네임">
+    <button id="set-nick-btn">확인</button>
+  </div>
+
+  <div id="lobby-section" class="box" style="display: none;">
+    <h3>게임 대기실</h3>
+    <button id="create-room-btn">방 만들기</button>
+    <button id="open-ai-btn" style="background-color: #feca57; color: #2f3542; margin-left: 5px;">🤖 AI 연습모드</button>
+    <hr>
+    <input type="text" id="room-id-input" placeholder="방 번호">
+    <button id="join-room-btn">입장</button>
+    <p id="room-status"></p>
+  </div>
+  
+  <div id="game-area" style="display: none;">
+    <div class="info-bar">
+      <h2 id="my-team"></h2>
+      <h3><span id="turn-indicator"></span></h3>
+      <h2>🎲 이번 주사위: 
+        <strong id="current-dice" style="color:#3b82f6; font-size: 32px;">-</strong>
+        <span id="inv-badge" style="display:none; color:gold; font-size: 16px;">(⭐무적)</span>
+      </h2>
+    </div>
+
+    <div class="board-container">
+      <div class="side-wrapper">
+        <h3 style="color:#22c55e;">초록 진영 <span id="green-total-score">(0점)</span></h3>
+        <div id="green-board" class="board-side">
+          <div class="row" data-side="green" data-line="0">
+            <div class="score-tag" id="green-line-0">0</div><div class="slots"></div>
+          </div>
+          <div class="row" data-side="green" data-line="1">
+            <div class="score-tag" id="green-line-1">0</div><div class="slots"></div>
+          </div>
+          <div class="row" data-side="green" data-line="2">
+            <div class="score-tag" id="green-line-2">0</div><div class="slots"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vs-text">VS</div>
+
+      <div class="side-wrapper">
+        <h3 style="color:#ef4444;">빨강 진영 <span id="red-total-score">(0점)</span></h3>
+        <div id="red-board" class="board-side">
+          <div class="row" data-side="red" data-line="0">
+            <div class="slots" style="justify-content: flex-end;"></div><div class="score-tag" id="red-line-0">0</div>
+          </div>
+          <div class="row" data-side="red" data-line="1">
+            <div class="slots" style="justify-content: flex-end;"></div><div class="score-tag" id="red-line-1">0</div>
+          </div>
+          <div class="row" data-side="red" data-line="2">
+            <div class="slots" style="justify-content: flex-end;"></div><div class="score-tag" id="red-line-2">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top: 30px;">
+      <button id="reroll-btn" disabled>🔄 주사위 다시 굴리기 (남은 횟수: 1번)</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

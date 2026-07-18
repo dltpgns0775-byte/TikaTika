@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+body { font-family: 'Jua', sans-serif; text-align: center; background-color: #fff0f5; color: #555; margin: 0; padding: 20px; }
+h1 { color: #ff6b81; font-size: 36px; text-shadow: 2px 2px 4px rgba(255, 107, 129, 0.2); }
+.box { margin: 20px auto; padding: 25px; background: #ffffff; border-radius: 25px; max-width: 400px; box-shadow: 0 10px 20px rgba(255, 182, 193, 0.3); }
+
+input { padding: 12px; border: 2px solid #ffb8c6; border-radius: 15px; font-family: 'Jua', sans-serif; font-size: 18px; outline: none; transition: 0.2s; }
+input:focus { border-color: #ff6b81; }
+
+button { padding: 12px 20px; cursor: pointer; background: #ff6b81; color: white; border: none; border-radius: 15px; font-family: 'Jua', sans-serif; font-size: 18px; transition: all 0.2s ease-in-out; box-shadow: 0 4px 6px rgba(255, 107, 129, 0.3); }
+button:hover { background: #ff4757; transform: translateY(-3px); box-shadow: 0 6px 12px rgba(255, 107, 129, 0.4); }
+
+.info-bar { background: white; padding: 15px; border-radius: 20px; margin-bottom: 20px; box-shadow: 0 8px 15px rgba(0,0,0,0.05); display: inline-block; min-width: 500px; }
+.board-container { display: flex; justify-content: center; align-items: center; gap: 30px; }
+.side-wrapper { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); width: 280px; }
+.vs-text { font-size: 28px; color: #ff9f43; text-shadow: 1px 1px 2px rgba(255, 159, 67, 0.3); }
+
+.board-side { display: flex; flex-direction: column; gap: 15px; }
+.row { display: flex; align-items: center; gap: 10px; padding: 12px; background: #f1f2f6; border: 3px dashed #dfe4ea; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+.row:hover { background: #ffffff; border-color: #ff6b81; transform: scale(1.02); }
+.slots { display: flex; gap: 8px; width: 170px; height: 50px; }
+
+.die { width: 48px; height: 48px; display: flex; justify-content: center; align-items: center; font-size: 24px; background: white; border-radius: 15px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.die:hover { transform: translateY(-5px); }
+.green-die { border: 3px solid #2ed573; color: #2ed573; background-color: #e8fcf0; }
+.red-die { border: 3px solid #ff4757; color: #ff4757; background-color: #ffeff1; }
+.invincible { background: #ffeaa7; border-color: #fdcb6e; color: #d35400; text-shadow: 1px 1px 0px white; }
+
+.score-tag { font-size: 22px; width: 40px; color: #57606f; }
+
+@keyframes shake-animation {
+  0% { transform: translate(1px, 1px) rotate(0deg); }
+  10% { transform: translate(-2px, -2px) rotate(-1deg); }
+  20% { transform: translate(-3px, 0px) rotate(1deg); }
+  30% { transform: translate(3px, 2px) rotate(0deg); }
+  40% { transform: translate(1px, -1px) rotate(1deg); }
+  50% { transform: translate(-1px, 2px) rotate(-1deg); }
+  60% { transform: translate(-3px, 1px) rotate(0deg); }
+  70% { transform: translate(3px, 1px) rotate(-1deg); }
+  80% { transform: translate(-1px, -1px) rotate(1deg); }
+  90% { transform: translate(1px, 2px) rotate(0deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+.shake-screen { animation: shake-animation 0.4s cubic-bezier(.36,.07,.19,.97); }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(3px); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+.modal-content { background: #ffffff; padding: 30px; border-radius: 25px; width: 90%; max-width: 450px; text-align: left; box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+.modal-content h2 { text-align: center; margin-top: 0; color: #ff6b81; font-size: 28px; }
+.rule-text { line-height: 1.6; margin-bottom: 20px; font-size: 18px; color: #555; }
+.rule-text ul { padding-left: 20px; margin: 0; }
+.rule-text li { margin-bottom: 10px; }
+#close-rule-btn { width: 100%; background: #7bed9f; color: #2f3542; font-size: 20px; }
+#close-rule-btn:hover { background: #2ed573; color: white; }
+
+/* 리롤 버튼 전용 디자인 */
+#reroll-btn { background-color: #a29bfe; font-size: 20px; padding: 15px 30px; }
+#reroll-btn:hover { background-color: #6c5ce7; }
+#reroll-btn:disabled { background-color: #dfe6e9; color: #b2bec3; cursor: not-allowed; box-shadow: none; transform: none; }
+/* 주사위 배치 시 굴러오는 애니메이션 */
+@keyframes roll-in-green {
+  0% { transform: translateX(-80px) rotate(-360deg) scale(0.5); opacity: 0; }
+  100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+}
+@keyframes roll-in-red {
+  0% { transform: translateX(80px) rotate(360deg) scale(0.5); opacity: 0; }
+  100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+}
+.green-die.new-die { animation: roll-in-green 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.red-die.new-die { animation: roll-in-red 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+/* 알까기 시 튕겨져 날아가는 애니메이션 */
+@keyframes fly-away {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-150px) scale(1.5) rotate(720deg); opacity: 0; }
+}
+.fly-away { 
+  animation: fly-away 0.4s ease-out forwards; 
+  pointer-events: none; 
+  position: relative; 
+  z-index: 10; 
+}
+/* 상대방을 타격하러 돌진하는 주사위 애니메이션 */
+@keyframes strike-dash-green {
+  0% { transform: translateX(-30px) rotate(-180deg) scale(1); opacity: 0; }
+  15% { transform: translateX(0) rotate(0deg) scale(1.3); opacity: 1; } 
+  40% { transform: translateX(250px) rotate(720deg) scale(1.3); opacity: 1; } /* 타격 지점 */
+  100% { transform: translateX(250px) scale(2.5); opacity: 0; } /* 폭발 */
+}
+@keyframes strike-dash-red {
+  0% { transform: translateX(30px) rotate(180deg) scale(1); opacity: 0; }
+  15% { transform: translateX(0) rotate(0deg) scale(1.3); opacity: 1; }
+  40% { transform: translateX(-250px) rotate(-720deg) scale(1.3); opacity: 1; } /* 타격 지점 */
+  100% { transform: translateX(-250px) scale(2.5); opacity: 0; } /* 폭발 */
+}
+.strike-dash-green { animation: strike-dash-green 0.6s ease-in forwards; }
+.strike-dash-red { animation: strike-dash-red 0.6s ease-in forwards; }
+/* 모바일 축소 시 가로 스크롤바가 생기는 현상 방지 */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden;
+    position: relative;
+    width: 100%;
+  }
+}
+/* 모바일 자동 축소(줌아웃)를 위한 레이아웃 보정 */
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+    padding: 10px 0; /* 브라우저 기본 패딩과 JS 계산 충돌 방지 */
+  }
+  .info-bar {
+    min-width: unset; 
+    width: 90%;
+    margin: 0 auto 15px auto;
+    display: block; 
+  }
+  #game-area {
+    width: 660px; /* 전체 줌아웃을 위해 기준 너비 고정 */
+    margin: 0; /* JS에서 강제로 중앙 정렬을 제어하므로 0으로 초기화 */
+    text-align: center;
+  }
+}
+/* 진영별 무적 주사위 전용 황금색 테두리 & 가독성 디자인 */
+.die.invincible-golden {
+  border: 4px solid #fbbf24 !important; /* 번쩍이는 황금색 테두리 */
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.8), inset 0 0 5px rgba(251, 191, 36, 0.5) !important; /* 황금빛 글로우 효과 */
+  background-color: #fff8e7 !important; /* 숫자가 잘 보이도록 아주 연한 베이지색 배경 */
+  font-weight: 900;
+}
+
+/* 무적 주사위 내부 숫자 색상을 진영에 맞게 더 진하게 보정 */
+.green-die.invincible-golden {
+  color: #15803d !important; /* 더 진한 초록색 */
+}
+.red-die.invincible-golden {
+  color: #b91c1c !important; /* 더 진한 빨강색 */
+}
